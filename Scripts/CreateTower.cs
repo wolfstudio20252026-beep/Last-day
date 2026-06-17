@@ -36,6 +36,8 @@ public class CreateTower : MonoBehaviour
                 mesh.material = normal;
                 GetComponent<Tower>().enabled = true;
                 transform.GetChild(0).gameObject.SetActive(true);
+                CreateMap map = GameObject.FindGameObjectWithTag("Map").GetComponent<CreateMap>();
+                map.CreateNavMeshSurface();
                 Destroy(this);
             }
         }

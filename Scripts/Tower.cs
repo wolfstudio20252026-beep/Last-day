@@ -14,10 +14,10 @@ public class Tower : MonoBehaviour
     [SerializeField] [Min(1f)] float time;
 
     [Header("Position")]
-    [SerializeField] [Range(-5, 5)] float MinHor;
-    [SerializeField][Range(-5, 5)] float MaxHor;
-    [SerializeField] [Range(-5, 5)] float MinVer;
-    [SerializeField][Range(-5, 5)] float MaxVer;
+    [SerializeField] [Range(-15, 15)] float MinHor;
+    [SerializeField][Range(-15, 15)] float MaxHor;
+    [SerializeField] [Range(-15, 15)] float MinVer;
+    [SerializeField][Range(-15, 15)] float MaxVer;
 
     Transform point;
 

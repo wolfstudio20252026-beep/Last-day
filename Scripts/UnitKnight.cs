@@ -19,7 +19,8 @@ public class UnitKnight : Unit
 
     private void Update()
     {
-        Anim();
+        if (anim != null)
+            Anim();
 
         if (FindNearest() != null)
             agent.SetDestination(FindNearest().position);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.AI.Navigation;
 using UnityEngine;
 
 public class CreateMap : MonoBehaviour
@@ -8,6 +9,7 @@ public class CreateMap : MonoBehaviour
     [Header("Prefabs")]
     [SerializeField] GameObject[] prefabs;
     [SerializeField][Range(50, 500)] int spawnCount;
+    [SerializeField] GameObject dynamicPlane;
 
     [Header("Settings")]
     [SerializeField] float min;
@@ -16,6 +18,15 @@ public class CreateMap : MonoBehaviour
     void Start()
     {
         SpawnPrefabs();
+        CreateNavMeshSurface();
+    }
+
+    public void CreateNavMeshSurface()
+    {
+        NavMeshSurface navSurface = dynamicPlane.GetComponent<NavMeshSurface>();
+
+        if (navSurface != null)
+            navSurface.BuildNavMesh();
     }
 
     void SpawnPrefabs()

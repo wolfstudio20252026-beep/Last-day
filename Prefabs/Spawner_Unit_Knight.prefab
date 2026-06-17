@@ -215,9 +215,9 @@ GameObject:
   - component: {fileID: 5023975073427258760}
   - component: {fileID: 1591535159014128903}
   - component: {fileID: 2501158682339964853}
-  - component: {fileID: 7930369052438494020}
   - component: {fileID: 6159149490724799059}
   - component: {fileID: 1165516725292564383}
+  - component: {fileID: -5766841795118376511}
   m_Layer: 2
   m_Name: Spawner_Unit_Knight
   m_TagString: Tower
@@ -331,27 +331,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 6, y: 9, z: 4.08}
   m_Center: {x: 0, y: 4.555722, z: 0.39862454}
---- !u!65 &7930369052438494020
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8594545250480384024}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 6, y: 9, z: 4.08}
-  m_Center: {x: 0, y: 4.555722, z: 0.39862454}
 --- !u!54 &6159149490724799059
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -399,3 +378,24 @@ MonoBehaviour:
   MaxHor: 2
   MinVer: 3
   MaxVer: 5
+--- !u!65 &-5766841795118376511
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8594545250480384024}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 6, y: 9, z: 4.08}
+  m_Center: {x: 0, y: 4.555722, z: 0.39862454}
