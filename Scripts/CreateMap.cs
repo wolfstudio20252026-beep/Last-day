@@ -15,7 +15,7 @@ public class CreateMap : MonoBehaviour
     [SerializeField] float min;
     [SerializeField] float max;
 
-    void Start()
+    void Awake()
     {
         SpawnPrefabs();
         CreateNavMeshSurface();
@@ -39,7 +39,7 @@ public class CreateMap : MonoBehaviour
                 UnityEngine.Random.Range(min, max));
             GameObject prefab = prefabs[UnityEngine.Random.Range(0, prefabs.Length)];
             Quaternion rot = Quaternion.Euler(0, UnityEngine.Random.Range(0f, 360f), 0);
-            Instantiate(prefab, pos, rot);
+            Instantiate(prefab, pos, rot, transform);
         }
     }
 }

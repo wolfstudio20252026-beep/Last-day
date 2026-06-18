@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -9,6 +8,7 @@ public class UnitKnight : Unit
     public LayerMask targetLayer;
     public float damage;
 
+    Coroutine attackCoroutine;
 
     private void Start()
     {
@@ -19,12 +19,70 @@ public class UnitKnight : Unit
 
     private void Update()
     {
+        Transform enemyTransform = FindNearest();
+
+        if (enemyTransform != null)
+        {
+            if (enemyTransform.TryGetComponent<Enemy>(out Enemy enemyScript))
+            {
+                float distance = Vector3.Distance(enemyTransform.position, transform.position);
+
+                if (distance < 2f)
+                {
+                    agent.ResetPath();
+
+                    if (attackCoroutine == null)
+                    {
+                        attackCoroutine = StartCoroutine(Attack(enemyScript));
+                    }
+                }
+                else
+                {
+                    agent.SetDestination(enemyTransform.position);
+                    ResetAttack();
+                }
+            }
+            else
+            {
+                ResetAttack();
+            }
+        }
+        else
+        {
+            ResetAttack();
+        }
+
         if (anim != null)
             Anim();
+    }
 
-        if (FindNearest() != null)
-            agent.SetDestination(FindNearest().position);
+    IEnumerator Attack(Enemy enemy)
+    {
+        while (enemy != null && enemy.gameObject != null)
+        {
+            anim.SetTrigger("attack");
 
+            enemy.health -= damage;
+
+            if (enemy.health <= 0)
+            {
+                Destroy(enemy.gameObject);
+                break;
+            }
+
+            yield return new WaitForSeconds(2f);
+        }
+
+        attackCoroutine = null;
+    }
+
+    private void ResetAttack()
+    {
+        if (attackCoroutine != null)
+        {
+            StopCoroutine(attackCoroutine);
+            attackCoroutine = null;
+        }
     }
 
     public Transform FindNearest()
@@ -36,6 +94,8 @@ public class UnitKnight : Unit
 
         foreach (Collider col in colliders)
         {
+            if (col == null) continue;
+
             Vector3 direction = col.transform.position - transform.position;
             float squareDistance = direction.sqrMagnitude;
 
@@ -48,7 +108,6 @@ public class UnitKnight : Unit
 
         return nearestTarget;
     }
-
 
     protected override void Anim()
     {

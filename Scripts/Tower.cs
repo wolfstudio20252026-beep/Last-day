@@ -12,6 +12,7 @@ public class Tower : MonoBehaviour
     [SerializeField] [Min(1f)] int countSpawn;
     [SerializeField] TMP_Text countSpawnText;
     [SerializeField] [Min(1f)] float time;
+    [SerializeField] bool isEnemy = false;
 
     [Header("Position")]
     [SerializeField] [Range(-15, 15)] float MinHor;
@@ -29,21 +30,42 @@ public class Tower : MonoBehaviour
     
     IEnumerator SpawnUnits()
     {
-        for (int i = 1; i <= countSpawn; i++)
+        if (!isEnemy)
         {
-            yield return new WaitForSeconds(time);
+            for (int i = 1; i <= countSpawn; i++)
+            {
+                yield return new WaitForSeconds(time);
 
-            Vector3 localOffset = new Vector3(
-                Random.Range(MinHor, MaxHor),
-                0,
-                Random.Range(MinVer, MaxVer)
-            );
+                Vector3 localOffset = new Vector3(
+                    Random.Range(MinHor, MaxHor),
+                    0,
+                    Random.Range(MinVer, MaxVer)
+                );
 
-            Vector3 globalPos = point.TransformPoint(localOffset);
+                Vector3 globalPos = point.TransformPoint(localOffset);
 
-            Instantiate(spawnUnit, globalPos, Quaternion.identity);
+                Instantiate(spawnUnit, globalPos, Quaternion.identity);
 
-            countSpawnText.text = $"{i}/{countSpawn}";
+                countSpawnText.text = $"{i}/{countSpawn}";
+            }
         }
+        else
+        {
+            while (true)
+            {
+                yield return new WaitForSeconds(time);
+
+                Vector3 localOffset = new Vector3(
+                    Random.Range(MinHor, MaxHor),
+                    0,
+                    Random.Range(MinVer, MaxVer)
+                );
+
+                Vector3 globalPos = point.TransformPoint(localOffset);
+
+                Instantiate(spawnUnit, globalPos, Quaternion.identity);
+            }
+        }
+
     }
 }
