@@ -176,6 +176,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2156425077190405529}
   - component: {fileID: 6654076632712504694}
+  - component: {fileID: 6956682662920252573}
   m_Layer: 7
   m_Name: TowerEnemy
   m_TagString: Untagged
@@ -226,6 +227,18 @@ MonoBehaviour:
   MaxHor: 0
   MinVer: 0
   MaxVer: 0
+--- !u!114 &6956682662920252573
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3520826811711053706}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1948239056494134d9227bed6e93a48f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4552769431560155133
 GameObject:
   m_ObjectHideFlags: 0

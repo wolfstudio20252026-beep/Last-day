@@ -9,6 +9,7 @@ public class Enemy : MonoBehaviour
     public float damage;
     public float speed;
     public float radiusOnOverlap;
+    public int price;
 
     [SerializeField] LayerMask layer;
 
@@ -29,7 +30,7 @@ public class Enemy : MonoBehaviour
     private void Update()
     {
         Transform targetTransform = FindNearest();
-        if (targetTransform != null)
+        if (targetTransform != null && !agent.hasPath)
         {
             if (targetTransform.TryGetComponent<Unit>(out Unit targetUnit))
             {

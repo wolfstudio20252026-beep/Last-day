@@ -5,10 +5,13 @@ using UnityEngine;
 
 public class UIManager : MonoBehaviour
 {
+    public static int money = 20;
+
     [SerializeField] GameObject show;
     [SerializeField] TMP_Text health;
     [SerializeField] TMP_Text speed;
     [SerializeField] TMP_Text damage;
+    [SerializeField] TMP_Text moneyText;
     [SerializeField] GameObject[] modelUnit;
 
     SelectController selectController;
@@ -51,5 +54,7 @@ public class UIManager : MonoBehaviour
 
         if (selectController.units.Count == 0) show.SetActive(false);
         else show.SetActive(true);
+
+        moneyText.text = money.ToString();
     }
 }

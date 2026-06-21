@@ -67,6 +67,7 @@ public class UnitKnight : Unit
             if (enemy.health <= 0)
             {
                 Destroy(enemy.gameObject);
+                UIManager.money += enemy.price;
                 break;
             }
 

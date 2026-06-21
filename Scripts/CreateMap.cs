@@ -8,7 +8,7 @@ public class CreateMap : MonoBehaviour
 {
     [Header("Prefabs")]
     [SerializeField] GameObject[] prefabs;
-    [SerializeField][Range(50, 500)] int spawnCount;
+    [SerializeField][Range(50, 1000)] int spawnCount;
     [SerializeField] GameObject dynamicPlane;
 
     [Header("Settings")]
